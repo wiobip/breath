@@ -1,0 +1,81 @@
+<!-- ==========================================
+     MOOD CHECK-IN MODULE - HTML SNIPPET
+     
+     Скопируйте этот код и вставьте перед закрывающим тегом </body>
+     в вашем index.html
+     ========================================== -->
+
+<!-- Mood Overlay -->
+<div id="moodOverlay"></div>
+
+<!-- Mood Modal -->
+<div id="moodModal">
+    <h2 id="moodTitle">Как вы себя чувствуете?</h2>
+    <div id="moodGrid">
+        <!-- Кнопки настроения будут добавлены автоматически через JS -->
+    </div>
+    <button id="moodSkipBtn">Пропустить</button>
+</div>
+
+<!-- ==========================================
+     INTEGRATION GUIDE
+     ========================================== -->
+<!--
+
+ШАГ 1: Добавьте эту разметку в index.html перед </body>
+
+ШАГ 2: Подключите CSS:
+<link rel="stylesheet" href="modules/mood-styles.css">
+
+ШАГ 3: Подключите JS:
+<script src="modules/mood-module.js"></script>
+
+ШАГ 4: Интеграция с вашим приложением
+
+В вашем app.js добавьте:
+
+// Перед запуском практики
+document.getElementById('startBtn').addEventListener('click', function() {
+    // Показываем mood check-in
+    window.moodController.show('before');
+    
+    // Устанавливаем callback
+    window.moodController.onMoodSelected = function(type, moodKey, moodData) {
+        if (type === 'before' || type === 'skip') {
+            // Запускаем практику
+            startBreathingPractice();
+        }
+    };
+});
+
+// После завершения практики
+function onPracticeComplete() {
+    // Показываем mood check-in
+    window.moodController.show('after');
+    
+    window.moodController.onMoodSelected = function(type, moodKey, moodData) {
+        if (type === 'after') {
+            // Получаем данные настроения
+            const moodBefore = window.moodController.getMoodBefore();
+            const moodAfter = window.moodController.getMoodAfter();
+            
+            // Сохраняем или обрабатываем данные
+            console.log('Mood before:', moodBefore);
+            console.log('Mood after:', moodAfter);
+            
+            // Сбрасываем для следующей сессии
+            window.moodController.reset();
+        }
+    };
+}
+
+API МЕТОДЫ:
+
+window.moodController.show('before')  // Показать перед практикой
+window.moodController.show('after')   // Показать после практики
+window.moodController.hide()          // Скрыть модал
+window.moodController.getMoodBefore() // Получить настроение ДО
+window.moodController.getMoodAfter()  // Получить настроение ПОСЛЕ
+window.moodController.reset()         // Сбросить состояние
+
+-->

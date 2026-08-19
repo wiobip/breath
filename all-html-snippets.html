@@ -1,0 +1,52 @@
+<!-- ==========================================
+     ALL MODULES HTML SNIPPETS
+     Добавьте ВСЕ эти элементы в ваш index.html перед </body>
+     ========================================== -->
+
+<!-- 1. MOOD CHECK-IN MODULE -->
+<div id="moodOverlay"></div>
+<div id="moodModal">
+    <h2 id="moodTitle">Как вы себя чувствуете?</h2>
+    <div id="moodGrid"></div>
+    <button id="moodSkipBtn">Пропустить</button>
+</div>
+
+<!-- 2. TRACKING & STATISTICS MODULE -->
+<div id="statsOverlay"></div>
+<div id="statsModal">
+    <div id="statsContent"></div>
+</div>
+<!-- Streak Badge (добавьте в header) -->
+<div id="streakBadge" style="display: none;">🔥 0</div>
+<!-- Stats Button (добавьте в header рядом с темой) -->
+<button class="icon-btn" onclick="window.statsController.show()" title="Статистика">
+    📊
+</button>
+
+<!-- 3. EDUCATION MODULE -->
+<div id="eduOverlay"></div>
+<div id="eduModal">
+    <div id="eduContent"></div>
+</div>
+
+<!-- 4. SOS MODULE -->
+<button id="sosBtn" class="sos-floating-btn" title="Экстренная помощь">
+    🆘 SOS
+</button>
+
+<!-- ==========================================
+     ПОДКЛЮЧЕНИЕ МОДУЛЕЙ
+     Добавьте в <head>:
+     ========================================== -->
+<!--
+<link rel="stylesheet" href="modules/mood-styles.css">
+<link rel="stylesheet" href="modules/tracking-styles.css">
+<link rel="stylesheet" href="modules/education-sos-styles.css">
+
+Добавьте перед </body>:
+<script src="modules/mood-module.js"></script>
+<script src="modules/tracking-module.js"></script>
+<script src="modules/education-module.js"></script>
+<script src="modules/sos-module.js"></script>
+<script src="modules/integration.js"></script>
+-->

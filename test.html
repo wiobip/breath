@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Onboarding</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Test Page</h1>
+    
+    <!-- Onboarding -->
+    <div class="onboarding-overlay" id="onboardingOverlay">
+        <div class="onboarding-content">
+            <div class="onboarding-slides" id="onboardingSlides">
+                <div class="onboarding-slide active" data-slide="0">
+                    <div class="onboarding-icon">👋</div>
+                    <h2 class="onboarding-title">Добро пожаловать!</h2>
+                    <p class="onboarding-text">Тест кнопок</p>
+                </div>
+                <div class="onboarding-slide" data-slide="1">
+                    <div class="onboarding-icon">🎯</div>
+                    <h2 class="onboarding-title">Слайд 2</h2>
+                    <p class="onboarding-text">Тест</p>
+                </div>
+            </div>
+            <div class="onboarding-navigation">
+                <div class="onboarding-dots" id="onboardingDots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="onboarding-buttons">
+                    <button class="onboarding-btn onboarding-btn-skip" id="onboardingSkip">Пропустить</button>
+                    <button class="onboarding-btn onboarding-btn-next" id="onboardingNext">Далее</button>
+                    <button class="onboarding-btn onboarding-btn-start" id="onboardingStart" style="display: none;">Начать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+    const testOnboarding = {
+        init() {
+            const skip = document.getElementById('onboardingSkip');
+            const next = document.getElementById('onboardingNext');
+            const start = document.getElementById('onboardingStart');
+            
+            skip.addEventListener('click', () => {
+                console.log('Skip clicked!');
+                alert('Skip works!');
+            });
+            
+            next.addEventListener('click', () => {
+                console.log('Next clicked!');
+                alert('Next works!');
+            });
+            
+            start.addEventListener('click', () => {
+                console.log('Start clicked!');
+                alert('Start works!');
+            });
+            
+            console.log('Test initialized');
+        }
+    };
+    
+    document.addEventListener('DOMContentLoaded', () => testOnboarding.init());
+    </script>
+</body>
+</html>

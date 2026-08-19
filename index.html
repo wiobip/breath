@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ffffff">
+    <title>Дыхательная практика</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Стили модулей -->
+    <link rel="stylesheet" href="modules/mood-styles.css">
+    <link rel="stylesheet" href="modules/tracking-styles.css">
+    <link rel="stylesheet" href="modules/education-sos-styles.css">
+    <link rel="stylesheet" href="modules/course-styles.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">Дыхательная практика</h1>
+            
+            <!-- Streak Badge -->
+            <div id="streakBadge" style="display:none;">🔥 0</div>
+            
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+        </header>
+
+        <!-- Main -->
+        <main class="app-main">
+            <!-- Animation section -->
+            <section class="animation-section">
+                <div class="animation-container">
+                    <div class="splatter"></div>
+                    <div class="splatter"></div>
+                    <div class="splatter"></div>
+                    
+                    <div class="circle" id="circle">
+                        <div class="watercolor-layer1"></div>
+                        <div class="watercolor-layer2"></div>
+                        <div class="watercolor-layer3"></div>
+                        <div class="watercolor-core"></div>
+                        <div class="watercolor-highlight"></div>
+                    </div>
+                    
+                    <div class="phase-label" id="phaseLabel"></div>
+                </div>
+                
+                <div class="cycle-counter" id="cycleCounter"></div>
+            </section>
+
+            <!-- Controls section -->
+            <section class="controls-section">
+                <!-- Pattern Selection -->
+                <div class="control-card">
+                    <div class="control-header">
+                        <label class="control-label">Паттерн дыхания</label>
+                    </div>
+                    <div class="pattern-grid" id="patternSelector">
+                        <button class="pattern-btn active" data-pattern="box">
+                            <span class="pattern-icon">🎯</span>
+                            <span class="pattern-name">Box</span>
+                        </button>
+                        <button class="pattern-btn" data-pattern="478">
+                            <span class="pattern-icon">😴</span>
+                            <span class="pattern-name">4-7-8</span>
+                        </button>
+                        <button class="pattern-btn" data-pattern="calm">
+                            <span class="pattern-icon">🧘</span>
+                            <span class="pattern-name">Calm</span>
+                        </button>
+                        <button class="pattern-btn" data-pattern="coherent">
+                            <span class="pattern-icon">⚖️</span>
+                            <span class="pattern-name">Coherent</span>
+                        </button>
+                        <button class="pattern-btn" data-pattern="wimhof">
+                            <span class="pattern-icon">❄️</span>
+                            <span class="pattern-name">Wim Hof</span>
+                        </button>
+                        <button class="pattern-btn" data-pattern="energy">
+                            <span class="pattern-icon">⚡</span>
+                            <span class="pattern-name">Energy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cycles Selection -->
+                <div class="control-card">
+                    <div class="control-header">
+                        <label class="control-label">Количество циклов</label>
+                        <span class="cycle-badge" id="cycleValue">6</span>
+                    </div>
+                    <div class="slider-container">
+                        <span class="slider-label">1</span>
+                        <input type="range" min="1" max="30" value="6" class="cycle-slider" id="cycleInput">
+                        <span class="slider-label">30</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="action-buttons">
+                <button class="btn btn-start" id="startBtn">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">Начать</span>
+                </button>
+                <button class="btn btn-stop" id="stopBtn" disabled>
+                    <span class="btn-icon">⏹</span>
+                    <span class="btn-text">Остановить</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="pattern-tooltip" id="tooltip"></div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal" id="modal">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <button class="modal-close" id="modalClose">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+
+    <!-- Onboarding -->
+    <div class="onboarding-overlay" id="onboardingOverlay">
+        <div class="onboarding-content">
+            <div class="onboarding-slides" id="onboardingSlides">
+                <div class="onboarding-slide active" data-slide="0">
+                    <div class="onboarding-icon">👋</div>
+                    <h2 class="onboarding-title">Добро пожаловать!</h2>
+                    <p class="onboarding-text">Откройте для себя силу осознанного дыхания.</p>
+                </div>
+                <div class="onboarding-slide" data-slide="1">
+                    <div class="onboarding-icon">🎯</div>
+                    <h2 class="onboarding-title">Паттерны дыхания</h2>
+                    <p class="onboarding-text">6 уникальных техник для разных целей.</p>
+                </div>
+                <div class="onboarding-slide" data-slide="2">
+                    <div class="onboarding-icon">🔄</div>
+                    <h2 class="onboarding-title">Циклы практики</h2>
+                    <p class="onboarding-text">От 1 до 30 циклов на выбор.</p>
+                </div>
+                <div class="onboarding-slide" data-slide="3">
+                    <div class="onboarding-icon">✨</div>
+                    <h2 class="onboarding-title">Умные возможности</h2>
+                    <p class="onboarding-text">Статистика, курс сна и персонализация!</p>
+                </div>
+            </div>
+            <div class="onboarding-navigation">
+                <div class="onboarding-dots" id="onboardingDots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="onboarding-buttons">
+                    <button class="onboarding-btn onboarding-btn-skip" id="onboardingSkip">Пропустить</button>
+                    <button class="onboarding-btn onboarding-btn-next" id="onboardingNext">Далее</button>
+                    <button class="onboarding-btn onboarding-btn-start" id="onboardingStart" style="display: none;">Начать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДУЛИ -->
+    <div id="moodOverlay"></div>
+    <div id="moodModal">
+        <h2 id="moodTitle">Как вы себя чувствуете?</h2>
+        <div id="moodGrid"></div>
+        <button id="moodSkipBtn">Пропустить</button>
+    </div>
+
+    <div id="statsOverlay"></div>
+    <div id="statsModal"><div id="statsContent"></div></div>
+
+    <div id="eduOverlay"></div>
+    <div id="eduModal"><div id="eduContent"></div></div>
+
+    <div id="courseOverlay"></div>
+    <div id="courseModal"><div id="courseContent"></div></div>
+
+    <button id="sosBtn" class="sos-floating-btn">🆘 SOS</button>
+    <button id="courseBtn" title="Курс улучшения сна">🌙 Курс<div id="courseBadge"></div></button>
+
+    <!-- SCRIPTS -->
+    <script src="app.js"></script>
+    <script src="modules/mood-module.js"></script>
+    <script src="modules/tracking-module.js"></script>
+    <script src="modules/education-module.js"></script>
+    <script src="modules/sos-module.js"></script>
+    <script src="modules/course-module.js"></script>
+    <script src="modules/integration-v2.js"></script>
+</body>
+</html>

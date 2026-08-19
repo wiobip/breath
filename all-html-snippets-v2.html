@@ -1,0 +1,85 @@
+<!-- ==========================================
+     ALL MODULES HTML SNIPPETS v2.0 + SLEEP COURSE
+     Добавьте ВСЕ эти элементы в ваш index.html перед </body>
+     ========================================== -->
+
+<!-- 1. MOOD CHECK-IN MODULE -->
+<div id="moodOverlay"></div>
+<div id="moodModal">
+    <h2 id="moodTitle">Как вы себя чувствуете?</h2>
+    <div id="moodGrid"></div>
+    <button id="moodSkipBtn">Пропустить</button>
+</div>
+
+<!-- 2. TRACKING & STATISTICS MODULE -->
+<div id="statsOverlay"></div>
+<div id="statsModal">
+    <div id="statsContent"></div>
+</div>
+
+<!-- 3. EDUCATION MODULE -->
+<div id="eduOverlay"></div>
+<div id="eduModal">
+    <div id="eduContent"></div>
+</div>
+
+<!-- 4. SLEEP COURSE MODULE -->
+<div id="courseOverlay"></div>
+<div id="courseModal">
+    <div id="courseContent"></div>
+</div>
+
+<!-- 5. SOS BUTTON (Floating) -->
+<button id="sosBtn" class="sos-floating-btn" title="Экстренная помощь">
+    🆘 SOS
+</button>
+
+<!-- 6. COURSE BUTTON (Floating) -->
+<button id="courseBtn" title="Курс улучшения сна">
+    🌙 Курс
+    <div id="courseBadge"></div>
+</button>
+
+<!-- 7. BADGES IN HEADER (добавьте в ваш header) -->
+<div id="streakBadge" style="display:none;">🔥 0</div>
+<!-- Stats Button добавляется автоматически через integration.js -->
+
+<!-- ==========================================
+     ПОДКЛЮЧЕНИЕ В <head>:
+     ========================================== -->
+<!--
+<link rel="stylesheet" href="modules/mood-styles.css">
+<link rel="stylesheet" href="modules/tracking-styles.css">
+<link rel="stylesheet" href="modules/education-sos-styles.css">
+<link rel="stylesheet" href="modules/course-styles.css">
+-->
+
+<!-- ==========================================
+     ПОДКЛЮЧЕНИЕ ПЕРЕД </body> (ПОСЛЕ app.js):
+     ========================================== -->
+<!--
+<script src="modules/mood-module.js"></script>
+<script src="modules/tracking-module.js"></script>
+<script src="modules/education-module.js"></script>
+<script src="modules/sos-module.js"></script>
+<script src="modules/course-module.js"></script>
+<script src="modules/integration-v2.js"></script>
+-->
+
+<!-- ==========================================
+     ВАЖНО: В app.js добавьте в finishPractice():
+     ========================================== -->
+<!--
+function finishPractice() {
+    // ... ваш код ...
+    
+    window.emitPracticeComplete?.({
+        pattern: appState.selectedPattern,
+        cycles: appState.selectedCycles,
+        completedCycles: appState.currentCycle,
+        duration: Math.round((Date.now() - sessionStartTime) / 60000),
+        completed: true,
+        courseDay: appState.courseDay || null // ВАЖНО для курса
+    });
+}
+-->
