@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathing App - Debug Console</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .warning { color: #ff9800; }
+        .info { color: #2196F3; }
+        
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #252526;
+            border-left: 3px solid #4CAF50;
+            border-radius: 4px;
+        }
+        
+        .section.fail { border-left-color: #f44336; }
+        
+        h1 { color: #4CAF50; }
+        h2 { color: #2196F3; margin-top: 20px; }
+        
+        pre {
+            background: #1e1e1e;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: monospace;
+            margin: 5px;
+        }
+        
+        button:hover { background: #45a049; }
+        button.secondary { background: #2196F3; }
+        button.danger { background: #f44336; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Breathing App - Debug Console</h1>
+    
+    <div id="output"></div>
+    
+    <h2>Быстрые тесты:</h2>
+    <button onclick="testModules()">Проверить модули</button>
+    <button onclick="testOnboarding()" class="secondary">Проверить онбординг</button>
+    <button onclick="testCourse()" class="secondary">Проверить курс</button>
+    <button onclick="clearStorage()" class="danger">Очистить localStorage</button>
+    <button onclick="window.open('index.html', '_blank')">Открыть приложение</button>
+    
+    <script>
+        const output = document.getElementById('output');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            output.appendChild(div);
+            console.log(message);
+        }
+        
+        function section(title, success = true) {
+            const div = document.createElement('div');
+            div.className = `section ${success ? '' : 'fail'}`;
+            const h2 = document.createElement('h2');
+            h2.textContent = title;
+            div.appendChild(h2);
+            output.appendChild(div);
+            return div;
+        }
+        
+        function testModules() {
+            const s = section('Проверка модулей');
+            
+            // Открываем iframe для проверки
+            const iframe = document.createElement('iframe');
+            iframe.src = 'index.html';
+            iframe.style.display = 'none';
+            document.body.appendChild(iframe);
+            
+            setTimeout(() => {
+                const win = iframe.contentWindow;
+                
+                const checks = [
+                    { name: 'moodController', obj: win.moodController },
+                    { name: 'storageController', obj: win.storageController },
+                    { name: 'statsController', obj: win.statsController },
+                    { name: 'educationController', obj: win.educationController },
+                    { name: 'sosController', obj: win.sosController },
+                    { name: 'sleepCourse', obj: win.sleepCourse },
+                    { name: 'StateController', obj: win.StateController },
+                    { name: 'OnboardingController', obj: win.OnboardingController },
+                    { name: 'BREATHING_PATTERNS', obj: win.BREATHING_PATTERNS }
+                ];
+                
+                let passed = 0;
+                let failed = 0;
+                
+                checks.forEach(check => {
+                    const p = document.createElement('pre');
+                    if (check.obj) {
+                        p.className = 'success';
+                        p.textContent = `✓ ${check.name} загружен`;
+                        passed++;
+                    } else {
+                        p.className = 'error';
+                        p.textContent = `✗ ${check.name} НЕ загружен`;
+                        failed++;
+                    }
+                    s.appendChild(p);
+                });
+                
+                const summary = document.createElement('pre');
+                summary.className = failed === 0 ? 'success' : 'warning';
+                summary.textContent = `\nИтого: ${passed} загружено, ${failed} отсутствует`;
+                s.appendChild(summary);
+                
+                if (failed === 0) {
+                    s.className = 'section';
+                    log('✓ Все модули загружены успешно!', 'success');
+                } else {
+                    s.className = 'section fail';
+                    log('⚠ Некоторые модули не загружены', 'warning');
+                }
+                
+                document.body.removeChild(iframe);
+            }, 2000);
+        }
+        
+        function testOnboarding() {
+            const s = section('Проверка онбординга');
+            
+            const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding');
+            
+            const p1 = document.createElement('pre');
+            if (hasSeenOnboarding === 'true') {
+                p1.className = 'info';
+                p1.textContent = 'Онбординг уже был показан';
+            } else {
+                p1.className = 'success';
+                p1.textContent = 'Онбординг будет показан при следующем открытии';
+            }
+            s.appendChild(p1);
+            
+            const btn = document.createElement('button');
+            btn.textContent = 'Сбросить онбординг';
+            btn.onclick = () => {
+                localStorage.removeItem('hasSeenOnboarding');
+                log('✓ Онбординг сброшен', 'success');
+                testOnboarding();
+            };
+            s.appendChild(btn);
+        }
+        
+        function testCourse() {
+            const s = section('Проверка курса сна');
+            
+            const progress = localStorage.getItem('sleepCourseProgress');
+            
+            if (progress) {
+                const data = JSON.parse(progress);
+                const p = document.createElement('pre');
+                p.className = 'success';
+                p.textContent = `Текущий день: ${data.currentDay}\nЗавершено дней: ${data.completedDays.length}\nДата старта: ${data.startDate || 'не указана'}`;
+                s.appendChild(p);
+                
+                const raw = document.createElement('pre');
+                raw.className = 'info';
+                raw.textContent = 'Данные:\n' + JSON.stringify(data, null, 2);
+                s.appendChild(raw);
+            } else {
+                const p = document.createElement('pre');
+                p.className = 'warning';
+                p.textContent = 'Курс еще не начат';
+                s.appendChild(p);
+            }
+            
+            const btn = document.createElement('button');
+            btn.className = 'danger';
+            btn.textContent = 'Сбросить курс';
+            btn.onclick = () => {
+                if (confirm('Удалить прогресс курса?')) {
+                    localStorage.removeItem('sleepCourseProgress');
+                    log('✓ Курс сброшен', 'success');
+                    testCourse();
+                }
+            };
+            s.appendChild(btn);
+        }
+        
+        function clearStorage() {
+            if (confirm('Очистить весь localStorage? Это удалит ВСЕ данные приложения.')) {
+                const before = Object.keys(localStorage).length;
+                localStorage.clear();
+                const after = Object.keys(localStorage).length;
+                log(`✓ localStorage очищен (было ${before} ключей, стало ${after})`, 'success');
+            }
+        }
+        
+        // Автоматический запуск проверки при загрузке
+        window.addEventListener('load', () => {
+            log('Debug Console загружен', 'success');
+            log('Используйте кнопки выше для тестирования', 'info');
+            
+            // Показываем текущее состояние localStorage
+            const s = section('localStorage состояние');
+            const keys = Object.keys(localStorage);
+            
+            if (keys.length === 0) {
+                const p = document.createElement('pre');
+                p.className = 'info';
+                p.textContent = 'localStorage пуст';
+                s.appendChild(p);
+            } else {
+                keys.forEach(key => {
+                    const p = document.createElement('pre');
+                    p.className = 'info';
+                    const value = localStorage.getItem(key);
+                    p.textContent = `${key}: ${value.substring(0, 100)}${value.length > 100 ? '...' : ''}`;
+                    s.appendChild(p);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

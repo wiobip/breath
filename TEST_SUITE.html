@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathing App - Test Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .version {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .test-section.warning {
+            border-left-color: #ff9800;
+        }
+        
+        .test-section.error {
+            border-left-color: #f44336;
+        }
+        
+        h2 {
+            color: #444;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .test-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .test-item:last-child {
+            border-bottom: none;
+        }
+        
+        .test-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .test-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .test-action {
+            margin-top: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-1px);
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: #2196F3;
+        }
+        
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+        }
+        
+        .btn-danger:hover {
+            background: #da190b;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status-pass {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-fail {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .status-pending {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .console-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .console-line {
+            margin-bottom: 4px;
+        }
+        
+        .console-success {
+            color: #4CAF50;
+        }
+        
+        .console-error {
+            color: #f44336;
+        }
+        
+        .console-info {
+            color: #2196F3;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #4CAF50;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🫁 Breathing App - Test Suite</h1>
+        <div class="version">Version 7.5 Production Ready | 22 января 2026</div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="passCount">0</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="failCount" style="color: #f44336;">0</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pendingCount" style="color: #ff9800;">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+        </div>
+        
+        <!-- ONBOARDING TESTS -->
+        <div class="test-section">
+            <h2>✨ Онбординг</h2>
+            
+            <div class="test-item">
+                <div class="test-name">1. Показ онбординга для новых пользователей <span class="status status-pending" id="status-1">Pending</span></div>
+                <div class="test-desc">Проверяет, что онбординг показывается при первом посещении</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testOnboardingShow()">Тест</button>
+                    <button class="btn btn-secondary" onclick="resetOnboarding()">Сбросить</button>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-name">2. Кнопки онбординга <span class="status status-pending" id="status-2">Pending</span></div>
+                <div class="test-desc">Проверяет работу кнопок "Пропустить", "Далее", "Начать"</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testOnboardingButtons()">Тест</button>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-name">3. Переключение слайдов <span class="status status-pending" id="status-3">Pending</span></div>
+                <div class="test-desc">Проверяет корректность переключения между слайдами</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testOnboardingSlides()">Тест</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- INTEGRATION TESTS -->
+        <div class="test-section">
+            <h2>🔗 Интеграция модулей</h2>
+            
+            <div class="test-item">
+                <div class="test-name">4. Кнопка "Начать" <span class="status status-pending" id="status-4">Pending</span></div>
+                <div class="test-desc">Проверяет, что кнопка запускает mood check и практику</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testStartButton()">Тест</button>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-name">5. Загрузка всех модулей <span class="status status-pending" id="status-5">Pending</span></div>
+                <div class="test-desc">Проверяет, что все модули загружены корректно</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testModulesLoaded()">Тест</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- COURSE TESTS -->
+        <div class="test-section">
+            <h2>🌙 Курс сна</h2>
+            
+            <div class="test-item">
+                <div class="test-name">6. Завершение дня <span class="status status-pending" id="status-6">Pending</span></div>
+                <div class="test-desc">Проверяет, что день завершается и переходит на следующий</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testCourseComplete()">Тест</button>
+                    <button class="btn btn-danger" onclick="resetCourse()">Сброс</button>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-name">7. Сохранение прогресса <span class="status status-pending" id="status-7">Pending</span></div>
+                <div class="test-desc">Проверяет, что прогресс сохраняется в localStorage</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testCourseSave()">Тест</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BREATHING TESTS -->
+        <div class="test-section">
+            <h2>🫁 Дыхательная практика</h2>
+            
+            <div class="test-item">
+                <div class="test-name">8. Выбор паттерна <span class="status status-pending" id="status-8">Pending</span></div>
+                <div class="test-desc">Проверяет, что паттерны выбираются корректно</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testPatternSelection()">Тест</button>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-name">9. Анимация дыхания <span class="status status-pending" id="status-9">Pending</span></div>
+                <div class="test-desc">Проверяет плавность анимации круга</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testBreathingAnimation()">Тест</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- UI TESTS -->
+        <div class="test-section">
+            <h2>🎨 UI/UX</h2>
+            
+            <div class="test-item">
+                <div class="test-name">10. Темная тема <span class="status status-pending" id="status-10">Pending</span></div>
+                <div class="test-desc">Проверяет переключение темы</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testThemeToggle()">Тест</button>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="test-name">11. Модальные окна <span class="status status-pending" id="status-11">Pending</span></div>
+                <div class="test-desc">Проверяет открытие/закрытие модалов</div>
+                <div class="test-action">
+                    <button class="btn" onclick="testModals()">Тест</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-action" style="margin-top: 30px; text-align: center;">
+            <button class="btn" style="padding: 12px 32px; font-size: 16px;" onclick="runAllTests()">▶ Запустить все тесты</button>
+        </div>
+        
+        <div class="console-output" id="console">
+            <div class="console-line console-info">Консоль готова к тестированию...</div>
+        </div>
+    </div>
+    
+    <script>
+        let passCount = 0;
+        let failCount = 0;
+        let pendingCount = 11;
+        
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const line = document.createElement('div');
+            line.className = `console-line console-${type}`;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+        
+        function updateStats() {
+            document.getElementById('passCount').textContent = passCount;
+            document.getElementById('failCount').textContent = failCount;
+            document.getElementById('pendingCount').textContent = pendingCount;
+        }
+        
+        function setTestStatus(id, status) {
+            const el = document.getElementById(`status-${id}`);
+            el.className = `status status-${status}`;
+            el.textContent = status === 'pass' ? 'Pass' : status === 'fail' ? 'Fail' : 'Pending';
+            
+            if (status === 'pass') {
+                passCount++;
+                pendingCount--;
+            } else if (status === 'fail') {
+                failCount++;
+                pendingCount--;
+            }
+            updateStats();
+        }
+        
+        function testOnboardingShow() {
+            log('Тест 1: Проверка показа онбординга...');
+            const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding');
+            if (hasSeenOnboarding === null) {
+                log('✓ Онбординг должен показаться для нового пользователя', 'success');
+                setTestStatus(1, 'pass');
+            } else {
+                log('⚠ Онбординг уже был показан. Нажмите "Сбросить"', 'error');
+                setTestStatus(1, 'fail');
+            }
+        }
+        
+        function resetOnboarding() {
+            localStorage.removeItem('hasSeenOnboarding');
+            log('✓ Онбординг сброшен', 'success');
+            window.location.href = 'index.html';
+        }
+        
+        function testOnboardingButtons() {
+            log('Тест 2: Проверка кнопок онбординга...');
+            log('Откройте приложение и проверьте кнопки вручную', 'info');
+            setTimeout(() => {
+                const result = confirm('Кнопки онбординга работают корректно?');
+                setTestStatus(2, result ? 'pass' : 'fail');
+                log(result ? '✓ Кнопки работают' : '✗ Кнопки не работают', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        function testOnboardingSlides() {
+            log('Тест 3: Проверка переключения слайдов...');
+            log('Откройте приложение и проверьте свайпы и кнопку "Далее"', 'info');
+            setTimeout(() => {
+                const result = confirm('Слайды переключаются корректно?');
+                setTestStatus(3, result ? 'pass' : 'fail');
+                log(result ? '✓ Слайды работают' : '✗ Слайды не работают', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        function testStartButton() {
+            log('Тест 4: Проверка кнопки "Начать"...');
+            setTimeout(() => {
+                const result = confirm('Кнопка "Начать" запускает mood check и практику?');
+                setTestStatus(4, result ? 'pass' : 'fail');
+                log(result ? '✓ Кнопка работает' : '✗ Кнопка не работает', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        function testModulesLoaded() {
+            log('Тест 5: Проверка загрузки модулей...');
+            window.open('index.html', '_blank');
+            log('Откройте консоль браузера (F12) и проверьте наличие всех модулей', 'info');
+            setTimeout(() => {
+                const result = confirm('Все модули загружены? (проверьте консоль)');
+                setTestStatus(5, result ? 'pass' : 'fail');
+                log(result ? '✓ Модули загружены' : '✗ Ошибка загрузки', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        function testCourseComplete() {
+            log('Тест 6: Проверка завершения дня курса...');
+            log('Откройте курс, запустите и завершите день', 'info');
+            setTimeout(() => {
+                const result = confirm('День завершен и перешел на следующий?');
+                setTestStatus(6, result ? 'pass' : 'fail');
+                log(result ? '✓ День завершен' : '✗ Ошибка завершения', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        function resetCourse() {
+            if (confirm('Сбросить прогресс курса?')) {
+                localStorage.removeItem('sleepCourseProgress');
+                log('✓ Курс сброшен', 'success');
+                window.location.reload();
+            }
+        }
+        
+        function testCourseSave() {
+            log('Тест 7: Проверка сохранения прогресса...');
+            const progress = localStorage.getItem('sleepCourseProgress');
+            if (progress) {
+                log('✓ Прогресс найден в localStorage', 'success');
+                log(`Данные: ${progress.substring(0, 100)}...`, 'info');
+                setTestStatus(7, 'pass');
+            } else {
+                log('⚠ Прогресс не найден. Пройдите хотя бы один день', 'error');
+                setTestStatus(7, 'fail');
+            }
+        }
+        
+        function testPatternSelection() {
+            log('Тест 8: Проверка выбора паттернов...');
+            setTimeout(() => {
+                const result = confirm('Паттерны выбираются при клике?');
+                setTestStatus(8, result ? 'pass' : 'fail');
+                log(result ? '✓ Паттерны работают' : '✗ Ошибка выбора', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        function testBreathingAnimation() {
+            log('Тест 9: Проверка анимации...');
+            setTimeout(() => {
+                const result = confirm('Анимация круга плавная и без рывков?');
+                setTestStatus(9, result ? 'pass' : 'fail');
+                log(result ? '✓ Анимация плавная' : '✗ Проблемы с анимацией', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        function testThemeToggle() {
+            log('Тест 10: Проверка переключения темы...');
+            setTimeout(() => {
+                const result = confirm('Тема переключается корректно?');
+                setTestStatus(10, result ? 'pass' : 'fail');
+                log(result ? '✓ Тема работает' : '✗ Ошибка темы', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        function testModals() {
+            log('Тест 11: Проверка модальных окон...');
+            setTimeout(() => {
+                const result = confirm('Модалы открываются и закрываются?');
+                setTestStatus(11, result ? 'pass' : 'fail');
+                log(result ? '✓ Модалы работают' : '✗ Ошибка модалов', result ? 'success' : 'error');
+            }, 100);
+        }
+        
+        async function runAllTests() {
+            log('═══════════════════════════════════════', 'info');
+            log('Запуск всех тестов...', 'info');
+            log('═══════════════════════════════════════', 'info');
+            
+            testOnboardingShow();
+            await new Promise(r => setTimeout(r, 500));
+            
+            log('Остальные тесты требуют ручной проверки.', 'info');
+            log('Пожалуйста, запустите их по отдельности.', 'info');
+            
+            setTimeout(() => {
+                if (confirm('Открыть приложение для тестирования?')) {
+                    window.open('index.html', '_blank');
+                }
+            }, 1000);
+        }
+        
+        updateStats();
+        log('✓ Test Suite загружен', 'success');
+        log('Кликните на любой тест для начала проверки', 'info');
+    </script>
+</body>
+</html>
