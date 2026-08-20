@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview - Дыхательная практика v7.0 Fullscreen</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .title {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .feature-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 6px;
+        }
+        
+        .feature-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+        
+        .devices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        
+        .device {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .device-frame {
+            background: #1a1a1a;
+            border-radius: 44px;
+            padding: 10px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .device-frame::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 26px;
+            background: #1a1a1a;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+        
+        .device-notch {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            z-index: 11;
+        }
+        
+        .device-screen {
+            background: white;
+            border-radius: 36px;
+            overflow: hidden;
+            aspect-ratio: 9 / 19.5;
+            position: relative;
+        }
+        
+        .screenshot {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .device-label {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .cta {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cta-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+        }
+        
+        .cta-text {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .title { font-size: 28px; }
+            .devices { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🎯 Дыхательная практика v7.0</h1>
+            <p class="subtitle">Полноэкранное приложение для Telegram</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <div class="feature-title">100% заполнение экрана</div>
+                <div class="feature-text">Fixed header/footer + scrollable content</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Safe Area Support</div>
+                <div class="feature-text">Поддержка iPhone notch и home indicator</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-title">Адаптивный дизайн</div>
+                <div class="feature-text">Идеально на всех размерах экранов</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Haptic Feedback</div>
+                <div class="feature-text">Тактильная обратная связь</div>
+            </div>
+        </div>
+        
+        <div class="devices">
+            <div class="device">
+                <div class="device-frame">
+                    <div class="device-notch"></div>
+                    <div class="device-screen">
+                        <iframe src="index.html" style="width:100%; height:100%; border:none;"></iframe>
+                    </div>
+                </div>
+                <div class="device-label">☀️ Светлая тема</div>
+            </div>
+            
+            <div class="device">
+                <div class="device-frame">
+                    <div class="device-notch"></div>
+                    <div class="device-screen">
+                        <iframe src="index.html" style="width:100%; height:100%; border:none;" id="darkFrame"></iframe>
+                    </div>
+                </div>
+                <div class="device-label">🌙 Тёмная тема</div>
+            </div>
+        </div>
+        
+        <div class="cta">
+            <h2 class="cta-title">Готово к запуску</h2>
+            <p class="cta-text">
+                Полноэкранное приложение с фиксированным header и footer.<br>
+                Работает на iOS 12+, Android 5+, Telegram 7.0+
+            </p>
+            <div class="cta-buttons">
+                <a href="breathing-tg-miniapp-v7.0.zip" class="btn btn-primary" download>
+                    ⬇️ Скачать
+                </a>
+                <a href="index.html" class="btn btn-secondary" target="_blank">
+                    🔍 Открыть
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        setTimeout(() => {
+            const darkFrame = document.getElementById('darkFrame');
+            if (darkFrame?.contentWindow) {
+                try {
+                    const doc = darkFrame.contentDocument || darkFrame.contentWindow.document;
+                    if (doc?.body) {
+                        doc.body.classList.add('night-theme');
+                        localStorage.setItem('breathingTheme', 'night');
+                    }
+                } catch (e) {}
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
