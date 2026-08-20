@@ -1,70 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>Test Onboarding</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
+    <title>MiniApp Test</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #f0f0f0;
+        }
+        #app {
+            width: 300px;
+            height: 500px;
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+    </style>
 </head>
 <body>
-    <h1>Test Page</h1>
-    
-    <!-- Onboarding -->
-    <div class="onboarding-overlay" id="onboardingOverlay">
-        <div class="onboarding-content">
-            <div class="onboarding-slides" id="onboardingSlides">
-                <div class="onboarding-slide active" data-slide="0">
-                    <div class="onboarding-icon">👋</div>
-                    <h2 class="onboarding-title">Добро пожаловать!</h2>
-                    <p class="onboarding-text">Тест кнопок</p>
-                </div>
-                <div class="onboarding-slide" data-slide="1">
-                    <div class="onboarding-icon">🎯</div>
-                    <h2 class="onboarding-title">Слайд 2</h2>
-                    <p class="onboarding-text">Тест</p>
-                </div>
-            </div>
-            <div class="onboarding-navigation">
-                <div class="onboarding-dots" id="onboardingDots">
-                    <span class="dot active"></span>
-                    <span class="dot"></span>
-                </div>
-                <div class="onboarding-buttons">
-                    <button class="onboarding-btn onboarding-btn-skip" id="onboardingSkip">Пропустить</button>
-                    <button class="onboarding-btn onboarding-btn-next" id="onboardingNext">Далее</button>
-                    <button class="onboarding-btn onboarding-btn-start" id="onboardingStart" style="display: none;">Начать</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <script>
-    const testOnboarding = {
-        init() {
-            const skip = document.getElementById('onboardingSkip');
-            const next = document.getElementById('onboardingNext');
-            const start = document.getElementById('onboardingStart');
-            
-            skip.addEventListener('click', () => {
-                console.log('Skip clicked!');
-                alert('Skip works!');
-            });
-            
-            next.addEventListener('click', () => {
-                console.log('Next clicked!');
-                alert('Next works!');
-            });
-            
-            start.addEventListener('click', () => {
-                console.log('Start clicked!');
-                alert('Start works!');
-            });
-            
-            console.log('Test initialized');
+
+<div id="app">
+    <!-- Тут JS будет вставлять интерфейс -->
+</div>
+
+<script>
+    // Эмуляция объекта Telegram WebApp, чтобы JS не падал
+    window.Telegram = {
+        WebApp: {
+            initData: "тест",
+            ready: () => console.log("Telegram WebApp ready"),
+            sendData: (data) => console.log("sendData:", data),
+            close: () => console.log("WebApp close"),
         }
     };
-    
-    document.addEventListener('DOMContentLoaded', () => testOnboarding.init());
-    </script>
+</script>
+
+<script src="app.js"></script>
+
 </body>
 </html>

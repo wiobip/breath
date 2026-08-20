@@ -490,151 +490,6 @@ const UIController = {
     }
 };
 
-// ==========================================
-// ONBOARDING CONTROLLER
-// ==========================================
-
-const OnboardingController = {
-    currentSlide: 0,
-    totalSlides: 4,
-    
-    init() {
-        // Проверяем, показывался ли onboarding ранее
-        const hasSeenOnboarding = localStorage.getItem('hasSeenOnboarding');
-        
-        if (hasSeenOnboarding === 'true') {
-            this.hideOnboarding(true); // Скрываем сразу без анимации
-            return;
-        }
-        
-        // Инициализируем элементы
-        this.overlay = document.getElementById('onboardingOverlay');
-        this.slides = document.querySelectorAll('.onboarding-slide');
-        this.dots = document.querySelectorAll('.dot');
-        this.skipBtn = document.getElementById('onboardingSkip');
-        this.nextBtn = document.getElementById('onboardingNext');
-        this.startBtn = document.getElementById('onboardingStart');
-        
-        if (!this.overlay) return;
-        
-        // Добавляем обработчики событий
-        this.skipBtn?.addEventListener('click', () => this.finish());
-        this.nextBtn?.addEventListener('click', () => this.nextSlide());
-        this.startBtn?.addEventListener('click', () => this.finish());
-        
-        // Поддержка свайпов
-        this.initSwipeGestures();
-        
-        console.log('✓ Onboarding initialized');
-    },
-    
-    initSwipeGestures() {
-        let touchStartX = 0;
-        let touchEndX = 0;
-        
-        this.overlay?.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-        
-        this.overlay?.addEventListener('touchend', (e) => {
-            touchEndX = e.changedTouches[0].screenX;
-            this.handleSwipe(touchStartX, touchEndX);
-        }, { passive: true });
-    },
-    
-    handleSwipe(startX, endX) {
-        const swipeThreshold = 50;
-        const diff = startX - endX;
-        
-        if (Math.abs(diff) > swipeThreshold) {
-            if (diff > 0) {
-                // Свайп влево - следующий слайд
-                this.nextSlide();
-            } else {
-                // Свайп вправо - предыдущий слайд
-                this.prevSlide();
-            }
-        }
-    },
-    
-    nextSlide() {
-        if (this.currentSlide < this.totalSlides - 1) {
-            this.goToSlide(this.currentSlide + 1);
-        }
-    },
-    
-    prevSlide() {
-        if (this.currentSlide > 0) {
-            this.goToSlide(this.currentSlide - 1);
-        }
-    },
-    
-    goToSlide(slideIndex) {
-        // Убираем активный класс с текущего слайда
-        this.slides[this.currentSlide]?.classList.remove('active');
-        this.slides[this.currentSlide]?.classList.add('prev');
-        this.dots[this.currentSlide]?.classList.remove('active');
-        
-        // Добавляем активный класс новому слайду
-        this.currentSlide = slideIndex;
-        this.slides[this.currentSlide]?.classList.remove('prev');
-        this.slides[this.currentSlide]?.classList.add('active');
-        this.dots[this.currentSlide]?.classList.add('active');
-        
-        // Обновляем кнопки
-        this.updateButtons();
-    },
-    
-    updateButtons() {
-        const isLastSlide = this.currentSlide === this.totalSlides - 1;
-        
-        if (isLastSlide) {
-            this.nextBtn.style.display = 'none';
-            this.startBtn.style.display = 'block';
-        } else {
-            this.nextBtn.style.display = 'block';
-            this.startBtn.style.display = 'none';
-        }
-    },
-    
-    finish() {
-        // Сохраняем флаг в localStorage
-        localStorage.setItem('hasSeenOnboarding', 'true');
-        
-        // Скрываем onboarding с анимацией
-        this.hideOnboarding(false);
-        
-        console.log('✓ Onboarding completed');
-    },
-    
-    hideOnboarding(immediate = false) {
-        if (!this.overlay) {
-            this.overlay = document.getElementById('onboardingOverlay');
-        }
-        
-        if (!this.overlay) return;
-        
-        if (immediate) {
-            this.overlay.style.display = 'none';
-        } else {
-            this.overlay.classList.add('hidden');
-            setTimeout(() => {
-                this.overlay.style.display = 'none';
-            }, 400);
-        }
-    },
-    
-    // Метод для сброса onboarding (для тестирования)
-    reset() {
-        localStorage.removeItem('hasSeenOnboarding');
-        console.log('✓ Onboarding reset - reload page to see it again');
-    }
-};
-
-// ==========================================
-// INIT
-// ==========================================
-
 function init() {
     elements.circle = document.getElementById('circle');
     elements.phaseLabel = document.getElementById('phaseLabel');
@@ -652,14 +507,13 @@ function init() {
     elements.modalClose = document.getElementById('modalClose');
     elements.tooltip = document.getElementById('tooltip');
 
-    OnboardingController.init(); // Инициализируем onboarding
     ThemeController.init();
     UIController.selectPattern(appState.selectedPattern);
     UIController.updateCycles(appState.selectedCycles);
     UIController.initEventListeners();
     AnimationController.updateLabel('');
     
-    console.log('✓ App ready - v7.1 Polished with Onboarding');
+    console.log('✓ App ready - v7.1 Polished');
 }
 
 if (document.readyState === 'loading') {
@@ -667,6 +521,3 @@ if (document.readyState === 'loading') {
 } else {
     init();
 }
-
-// Экспортируем для тестирования в консоли
-window.OnboardingController = OnboardingController;

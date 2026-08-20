@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дыхательная практика v7.0 - Preview</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .title {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        
+        .phone {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .phone-frame {
+            background: #1a1a1a;
+            border-radius: 44px;
+            padding: 10px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 26px;
+            background: #1a1a1a;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+        
+        .notch {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            z-index: 11;
+        }
+        
+        .screen {
+            background: white;
+            border-radius: 36px;
+            overflow: hidden;
+            aspect-ratio: 9 / 19.5;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Light theme demo */
+        .screen.light {
+            background: #ffffff;
+        }
+        
+        .screen.dark {
+            background: #0a0a0a;
+        }
+        
+        .demo-header {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .screen.dark .demo-header {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .demo-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .screen.dark .demo-title {
+            color: #ffffff;
+        }
+        
+        .demo-theme-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 16px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .screen.dark .demo-theme-btn {
+            background: #1a1a1a;
+        }
+        
+        .demo-main {
+            flex: 1;
+            overflow: hidden;
+            background: #fafafa;
+        }
+        
+        .screen.dark .demo-main {
+            background: #121212;
+        }
+        
+        .demo-animation {
+            background: white;
+            padding: 24px 16px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .screen.dark .demo-animation {
+            background: #0a0a0a;
+        }
+        
+        .demo-circle-container {
+            width: 160px;
+            height: 160px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .demo-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, 
+                rgba(255, 248, 210, 0.95) 0%,
+                rgba(255, 230, 170, 0.85) 25%,
+                rgba(255, 205, 135, 0.7) 50%,
+                transparent 100%);
+            filter: blur(10px);
+            animation: circlePulse 3s ease-in-out infinite;
+        }
+        
+        .screen.dark .demo-circle {
+            background: radial-gradient(circle at 40% 40%, 
+                rgba(235, 240, 250, 0.95) 0%,
+                rgba(215, 225, 240, 0.85) 25%,
+                rgba(195, 210, 230, 0.7) 50%,
+                transparent 100%);
+        }
+        
+        @keyframes circlePulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        
+        .demo-phase {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: 700;
+            color: #4a4a4a;
+        }
+        
+        .screen.dark .demo-phase {
+            color: #b0b0b0;
+        }
+        
+        .demo-counter {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .screen.dark .demo-counter {
+            color: #a0a0a0;
+        }
+        
+        .demo-controls {
+            padding: 0 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .demo-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .screen.dark .demo-card {
+            background: #1a1a1a;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .demo-card-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .screen.dark .demo-card-label {
+            color: #a0a0a0;
+        }
+        
+        .demo-patterns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        
+        .demo-pattern {
+            background: #fafafa;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 10px 6px;
+            text-align: center;
+            font-size: 9px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .screen.dark .demo-pattern {
+            background: #121212;
+            color: #ffffff;
+        }
+        
+        .demo-pattern.active {
+            background: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+        }
+        
+        .screen.dark .demo-pattern.active {
+            background: #5a8fc4;
+            border-color: #5a8fc4;
+        }
+        
+        .demo-pattern-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .demo-footer {
+            padding: 10px 16px 20px;
+            background: white;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .screen.dark .demo-footer {
+            background: #0a0a0a;
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .demo-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .demo-btn {
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .demo-btn-start {
+            background: #ff6b35;
+            color: white;
+        }
+        
+        .screen.dark .demo-btn-start {
+            background: #5a8fc4;
+        }
+        
+        .demo-btn-stop {
+            background: #f5f5f5;
+            color: #1a1a1a;
+            opacity: 0.4;
+        }
+        
+        .screen.dark .demo-btn-stop {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        .phone-label {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .phone-desc {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 6px;
+        }
+        
+        .feature-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+        
+        .cta {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cta-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+        }
+        
+        .cta-text {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .title { font-size: 28px; }
+            .screenshots { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🎯 Дыхательная практика v7.0</h1>
+            <p class="subtitle">Fullscreen Edition — Telegram Mini App</p>
+        </div>
+        
+        <div class="screenshots">
+            <!-- Light theme -->
+            <div class="phone">
+                <div class="phone-frame">
+                    <div class="notch"></div>
+                    <div class="screen light">
+                        <div class="demo-header">
+                            <div class="demo-title">Дыхательная практика</div>
+                            <div class="demo-theme-btn">☀️</div>
+                        </div>
+                        <div class="demo-main">
+                            <div class="demo-animation">
+                                <div class="demo-circle-container">
+                                    <div class="demo-circle"></div>
+                                    <div class="demo-phase">вдох</div>
+                                </div>
+                                <div class="demo-counter">3 / 6</div>
+                            </div>
+                            <div class="demo-controls">
+                                <div class="demo-card">
+                                    <div class="demo-card-label">Паттерн дыхания</div>
+                                    <div class="demo-patterns">
+                                        <div class="demo-pattern active">
+                                            <span class="demo-pattern-icon">🎯</span>
+                                            Box
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">😴</span>
+                                            4-7-8
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">🧘</span>
+                                            Calm
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">⚖️</span>
+                                            Coherent
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">❄️</span>
+                                            Wim Hof
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">⚡</span>
+                                            Energy
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="demo-card">
+                                    <div class="demo-card-label">Количество циклов: 6</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-footer">
+                            <div class="demo-buttons">
+                                <div class="demo-btn demo-btn-start">▶ Начать</div>
+                                <div class="demo-btn demo-btn-stop">⏹ Остановить</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-label">☀️ Светлая тема</div>
+                <div class="phone-desc">Тёплые оранжевые градиенты • Фиксированный header/footer</div>
+            </div>
+            
+            <!-- Dark theme -->
+            <div class="phone">
+                <div class="phone-frame">
+                    <div class="notch"></div>
+                    <div class="screen dark">
+                        <div class="demo-header">
+                            <div class="demo-title">Дыхательная практика</div>
+                            <div class="demo-theme-btn">🌙</div>
+                        </div>
+                        <div class="demo-main">
+                            <div class="demo-animation">
+                                <div class="demo-circle-container">
+                                    <div class="demo-circle"></div>
+                                    <div class="demo-phase">выдох</div>
+                                </div>
+                                <div class="demo-counter">2 / 6</div>
+                            </div>
+                            <div class="demo-controls">
+                                <div class="demo-card">
+                                    <div class="demo-card-label">Паттерн дыхания</div>
+                                    <div class="demo-patterns">
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">🎯</span>
+                                            Box
+                                        </div>
+                                        <div class="demo-pattern active">
+                                            <span class="demo-pattern-icon">😴</span>
+                                            4-7-8
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">🧘</span>
+                                            Calm
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">⚖️</span>
+                                            Coherent
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">❄️</span>
+                                            Wim Hof
+                                        </div>
+                                        <div class="demo-pattern">
+                                            <span class="demo-pattern-icon">⚡</span>
+                                            Energy
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="demo-card">
+                                    <div class="demo-card-label">Количество циклов: 6</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-footer">
+                            <div class="demo-buttons">
+                                <div class="demo-btn demo-btn-start">▶ Начать</div>
+                                <div class="demo-btn demo-btn-stop">⏹ Остановить</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phone-label">🌙 Тёмная тема</div>
+                <div class="phone-desc">Холодные синие градиенты • 100% заполнение экрана</div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <div class="feature-title">Fullscreen Layout</div>
+                <div class="feature-text">Fixed header + scrollable content + fixed footer = 100% заполнение экрана</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Safe Area Support</div>
+                <div class="feature-text">Поддержка iPhone notch и home indicator для идеальной адаптации</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-title">6 паттернов</div>
+                <div class="feature-text">Box, 4-7-8, Calm, Coherent, Wim Hof, Energy с подробными описаниями</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Haptic Feedback</div>
+                <div class="feature-text">Тактильная обратная связь при каждом взаимодействии для лучшего UX</div>
+            </div>
+        </div>
+        
+        <div class="cta">
+            <h2 class="cta-title">Готово к запуску в Telegram</h2>
+            <p class="cta-text">
+                Полноэкранное приложение с адаптацией под все устройства.<br>
+                Протестировано на iPhone, Samsung, Pixel • iOS 12+, Android 5+
+            </p>
+            <div class="cta-buttons">
+                <a href="breathing-tg-miniapp-v7.0.zip" class="btn btn-primary" download>
+                    ⬇️ Скачать v7.0
+                </a>
+                <a href="index.html" class="btn btn-secondary" target="_blank">
+                    🔍 Открыть приложение
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
