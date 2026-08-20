@@ -10,7 +10,7 @@ if (tg) {
     console.log('✓ Telegram WebApp ready');
 }
 
-const BREATHING_PATTERNS = {
+window.BREATHING_PATTERNS = {
     box: {
         name: 'Box',
         icon: '🎯',
@@ -98,7 +98,7 @@ const config = {
     easingFunction: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)'
 };
 
-let appState = {
+window.appState = {
     currentState: STATES.IDLE,
     selectedPattern: 'box',
     selectedCycles: 6,
@@ -106,6 +106,7 @@ let appState = {
     shouldStop: false,
     isRunning: false,
     isDarkTheme: false
+    ,sessionStartTime: null
 };
 
 const elements = {};
@@ -214,7 +215,7 @@ const ThemeController = {
     },
 
     toggleTheme() {
-        const newTheme = appState.isDarkTheme ? 'day' : 'night';
+        const newTheme = window.appState.isDarkTheme ? 'day' : 'night';
         this.setTheme(newTheme);
         HapticController.light();
     },
@@ -222,12 +223,12 @@ const ThemeController = {
     setTheme(theme) {
         if (theme === 'night') {
             document.body.classList.add('night-theme');
-            appState.isDarkTheme = true;
+            window.appState.isDarkTheme = true;
             localStorage.setItem('breathingTheme', 'night');
             if (tg) tg.setHeaderColor('#0a0a0a');
         } else {
             document.body.classList.remove('night-theme');
-            appState.isDarkTheme = false;
+            window.appState.isDarkTheme = false;
             localStorage.setItem('breathingTheme', 'day');
             if (tg) tg.setHeaderColor('#ffffff');
         }
@@ -276,12 +277,12 @@ const AnimationController = {
 
 const StateController = {
     async executePhase(stateName, duration, targetScale, label) {
-        if (appState.shouldStop && stateName !== STATES.STOPPING) {
-            appState.currentState = STATES.STOPPING;
+        if (window.appState.shouldStop && stateName !== STATES.STOPPING) {
+            window.appState.currentState = STATES.STOPPING;
             return false;
         }
 
-        appState.currentState = stateName;
+        window.appState.currentState = stateName;
         AnimationController.updateLabel(label);
         AnimationController.fadeInLabel();
 
@@ -295,70 +296,71 @@ const StateController = {
     },
 
     async executeCycle(pattern) {
-        if (appState.shouldStop) return false;
+        if (window.appState.shouldStop) return false;
         
         let success = await this.executePhase(STATES.INHALE, pattern.inhale, config.maxScale, 'вдох');
-        if (!success || appState.shouldStop) return false;
+        if (!success || window.appState.shouldStop) return false;
 
         await AnimationController.microPause();
-        if (appState.shouldStop) return false;
+        if (window.appState.shouldStop) return false;
 
         if (pattern.holdAfterInhale > 0) {
             success = await this.executePhase(STATES.HOLD_AFTER_INHALE, pattern.holdAfterInhale, config.maxScale, 'задержка');
-            if (!success || appState.shouldStop) return false;
+            if (!success || window.appState.shouldStop) return false;
         } else {
             await AnimationController.microPause();
         }
 
-        if (appState.shouldStop) return false;
+        if (window.appState.shouldStop) return false;
         await AnimationController.microPause();
 
         success = await this.executePhase(STATES.EXHALE, pattern.exhale, config.minScale, 'выдох');
-        if (!success || appState.shouldStop) return false;
+        if (!success || window.appState.shouldStop) return false;
 
         await AnimationController.microPause();
-        if (appState.shouldStop) return false;
+        if (window.appState.shouldStop) return false;
 
         if (pattern.holdAfterExhale > 0) {
             success = await this.executePhase(STATES.HOLD_AFTER_EXHALE, pattern.holdAfterExhale, config.minScale, 'задержка');
-            if (!success || appState.shouldStop) return false;
+            if (!success || window.appState.shouldStop) return false;
         } else {
             await AnimationController.microPause();
         }
 
-        return !appState.shouldStop;
+        return !window.appState.shouldStop;
     },
 
     async startPractice() {
-        if (appState.isRunning) return;
+        if (window.appState.isRunning) return;
+        window.appState.sessionStartTime = Date.now();
 
         HapticController.medium();
         TooltipController.hideImmediate();
         ModalController.hide();
         
-        const pattern = BREATHING_PATTERNS[appState.selectedPattern];
-        const totalCycles = appState.selectedCycles;
+        const pattern = BREATHING_PATTERNS[window.appState.selectedPattern];
+        const totalCycles = window.appState.selectedCycles;
 
-        appState.currentCycle = 0;
-        appState.shouldStop = false;
-        appState.isRunning = true;
-        appState.currentState = STATES.INHALE;
+        window.appState.currentCycle = 0;
+        window.appState.shouldStop = false;
+        window.appState.isRunning = true;
+        window.appState.currentState = STATES.INHALE;
 
         UIController.setControlsState(false, true);
         AnimationController.updateCycleCounter(0, totalCycles);
 
         for (let i = 0; i < totalCycles; i++) {
-            if (appState.shouldStop) break;
+            if (window.appState.shouldStop) break;
 
-            appState.currentCycle = i + 1;
-            AnimationController.updateCycleCounter(appState.currentCycle, totalCycles);
+            window.appState.currentCycle = i + 1;
+            AnimationController.updateCycleCounter(window.appState.currentCycle, totalCycles);
             
             if (i === 0 || i === totalCycles - 1) HapticController.light();
             
             const success = await this.executeCycle(pattern);
-            if (!success || appState.shouldStop) break;
+            if (!success || window.appState.shouldStop) break;
 
-            if (i < totalCycles - 1 && !appState.shouldStop) {
+            if (i < totalCycles - 1 && !window.appState.shouldStop) {
                 await AnimationController.microPause();
             }
         }
@@ -367,28 +369,49 @@ const StateController = {
     },
 
     stopPractice() {
-        if (!appState.isRunning) return;
+        if (!window.appState.isRunning) return;
         HapticController.medium();
-        appState.shouldStop = true;
-        appState.currentState = STATES.STOPPING;
+        
+        // Мгновенно устанавливаем флаги остановки
+        window.appState.shouldStop = true;
+        window.appState.currentState = STATES.STOPPING;
+        
+        // Мгновенно завершаем практику без ожидания
+        this.finishPractice();
     },
 
     async finishPractice() {
-        appState.currentState = STATES.FINISHED;
+        window.appState.currentState = STATES.FINISHED;
         
         AnimationController.fadeOutLabel();
         await AnimationController.resetCircle();
         await sleep(400);
 
-        appState.currentState = STATES.IDLE;
-        appState.currentCycle = 0;
-        appState.isRunning = false;
-        appState.shouldStop = false;
+        window.appState.currentState = STATES.IDLE;
+        window.appState.currentCycle = 0;
+        window.appState.isRunning = false;
+        window.appState.shouldStop = false;
         AnimationController.updateLabel('');
         AnimationController.updateCycleCounter(0, 0);
         
         UIController.setControlsState(true, false);
         HapticController.success();
+        
+        // ИНТЕГРАЦИЯ С МОДУЛЯМИ
+        if (window.emitPracticeComplete) {
+            const sessionStartTime = window.appState.sessionStartTime || Date.now();
+            const sessionEndTime = Date.now();
+            
+            window.emitPracticeComplete({
+                pattern: window.appState.selectedPattern,
+                patternName: window.BREATHING_PATTERNS[window.appState.selectedPattern].name,
+                cycles: window.appState.selectedCycles,
+                completedCycles: window.appState.currentCycle,
+                duration: Math.round((sessionEndTime - sessionStartTime) / 60000),
+                completed: window.appState.currentCycle >= window.appState.selectedCycles,
+                courseDay: window.appState.courseDay || null
+            });
+        }
     }
 };
 
@@ -408,7 +431,7 @@ const UIController = {
     },
 
     selectPattern(patternId) {
-        appState.selectedPattern = patternId;
+        window.appState.selectedPattern = patternId;
         
         elements.patternButtons.forEach(btn => {
             if (btn.dataset.pattern === patternId) {
@@ -422,7 +445,7 @@ const UIController = {
     },
 
     updateCycles(value) {
-        appState.selectedCycles = parseInt(value);
+        window.appState.selectedCycles = parseInt(value);
         elements.cycleValue.textContent = value;
     },
 
@@ -445,10 +468,10 @@ const UIController = {
         elements.patternButtons.forEach(btn => {
             // Touch devices - только клик
             btn.addEventListener('click', () => {
-                if (!appState.isRunning) {
+                if (!window.appState.isRunning) {
                     const patternId = btn.dataset.pattern;
                     
-                    if (patternId === appState.selectedPattern && elements.modal.classList.contains('active')) {
+                    if (patternId === window.appState.selectedPattern && elements.modal.classList.contains('active')) {
                         ModalController.hide();
                     } else {
                         this.selectPattern(patternId);
@@ -460,7 +483,7 @@ const UIController = {
             // Desktop - hover для tooltip
             if (!('ontouchstart' in window)) {
                 btn.addEventListener('mouseenter', () => {
-                    if (!appState.isRunning) {
+                    if (!window.appState.isRunning) {
                         TooltipController.show(btn.dataset.pattern);
                     }
                 });
@@ -473,7 +496,7 @@ const UIController = {
 
         // Cycle slider
         elements.cycleInput.addEventListener('input', (e) => {
-            if (!appState.isRunning) {
+            if (!window.appState.isRunning) {
                 this.updateCycles(e.target.value);
                 HapticController.light();
             }
@@ -654,8 +677,8 @@ function init() {
 
     OnboardingController.init(); // Инициализируем onboarding
     ThemeController.init();
-    UIController.selectPattern(appState.selectedPattern);
-    UIController.updateCycles(appState.selectedCycles);
+    UIController.selectPattern(window.appState.selectedPattern);
+    UIController.updateCycles(window.appState.selectedCycles);
     UIController.initEventListeners();
     AnimationController.updateLabel('');
     
